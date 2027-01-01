@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>港灣物理治療及康復中心 Harbour Physio — 尖沙咀註冊物理治療</title>
+<meta name="description" content="尖沙咀註冊物理治療診所，提供痛症管理、運動創傷康復、衝擊波及針灸治療，收費透明，支援醫療保險索償及 WhatsApp 即時預約。">
+<meta name="theme-color" content="#F4F7F6">
+<style>
+/* === CLIENT THEME TOKENS (Edit these to rebrand for a Clinic / Beauty / Wellness client) === */
+:root{
+  --bg:#F4F7F6;
+  --surface:#FFFFFF;
+  --ink:#0F262A;
+  --muted:#566A6E;
+  --accent:#167774;
+  --accent-soft:rgba(22,119,116,.1);
+  --line:rgba(15,38,42,.12);
+  --wa:#1F8F4E;
+  --font:'PingFang HK','PingFang TC','Noto Sans TC','Helvetica Neue',Arial,sans-serif;
+  --r:14px;
+  --maxw:1160px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+
+.demo-bar{background:#0B0D14;color:#F1F0EC;font-size:.78rem;padding:8px 16px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.demo-bar a{color:#FF6A52;font-weight:600;text-decoration:underline}
+
+.nav{position:sticky;top:0;z-index:50;background:rgba(244,247,246,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{font-weight:700;font-size:1.08rem;display:flex;align-items:center;gap:9px}
+.logo i{width:10px;height:10px;border-radius:3px;background:var(--accent);display:inline-block}
+.nav-links{display:none;gap:24px;font-size:.9rem;color:var(--muted)}
+@media(min-width:820px){.nav-links{display:flex}}
+.nav-links a:hover{color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang-btn{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:.78rem;font-weight:600;background:var(--surface)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:999px;font-size:.875rem;font-weight:600;transition:opacity .2s}
+.btn:hover{opacity:.9}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-outline{border:1px solid var(--ink);color:var(--ink)}
+
+.hero{padding:clamp(44px,7vw,80px) 0}
+.hero-grid{display:grid;gap:32px;align-items:center}
+@media(min-width:860px){.hero-grid{grid-template-columns:1.15fr .85fr}}
+.badge{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.78rem;font-weight:600;margin-bottom:14px}
+h1{font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.16;margin:0;letter-spacing:-.025em}
+.lead{color:var(--muted);font-size:1.03rem;margin:16px 0 0;max-width:50ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+
+.trust-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 16px 40px rgba(15,38,42,.06)}
+.trust-stat{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.stat-box{background:var(--bg);padding:14px;border-radius:10px}
+.stat-box strong{display:block;font-size:1.35rem;color:var(--accent)}
+.stat-box span{font-size:.8rem;color:var(--muted)}
+
+.sec{padding:clamp(44px,6vw,74px) 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.sec-h{font-size:clamp(1.55rem,3vw,2.2rem);margin:6px 0 0;line-height:1.2}
+
+.grid-2{display:grid;gap:16px;margin-top:24px}
+@media(min-width:760px){.grid-2{grid-template-columns:repeat(2,1fr)}}
+.grid-3{display:grid;gap:16px;margin-top:24px}
+@media(min-width:760px){.grid-3{grid-template-columns:repeat(3,1fr)}}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.svc-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.svc-price{font-weight:700;color:var(--accent);white-space:nowrap}
+.card h3{margin:0;font-size:1.08rem}
+.card p{margin:8px 0 0;font-size:.9rem;color:var(--muted)}
+
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:12px}
+.cred{font-size:.8rem;color:var(--accent);font-weight:600;margin-top:2px}
+
+.form{display:grid;gap:12px;margin-top:14px}
+.form input,.form select,.form textarea{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--bg)}
+.form-msg{font-size:.85rem;color:var(--wa);font-weight:600;min-height:20px}
+
+footer{border-top:1px solid var(--line);padding:28px 0 84px;font-size:.85rem;color:var(--muted);text-align:center}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--wa);color:#fff;padding:12px 18px;border-radius:999px;font-size:.875rem;font-weight:600;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  <span data-i18n="demoNotice">WNH Starter Website 示範站（診所 / 美容康復方案 · HK$3,980）</span>
+  <a href="../../" data-i18n="demoBack">返回 WNH Starter 方案頁 →</a>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#" class="logo"><i></i><span data-i18n="brand">港灣物理治療</span></a>
+    <nav class="nav-links">
+      <a href="#services" data-i18n="navSvc">治療項目及收費</a>
+      <a href="#team" data-i18n="navTeam">治療師團隊</a>
+      <a href="#book" data-i18n="navBook">預約及地址</a>
+    </nav>
+    <div class="nav-right">
+      <button class="lang-btn" id="lang-switch" type="button">EN</button>
+      <a class="btn btn-wa" href="#book" data-i18n="ctaNav">WhatsApp 預約</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge" data-i18n="badge">香港註冊物理治療師主理 · 接受醫療保險索償</span>
+        <h1 data-i18n="h1">一對一針對性治療，<br>從根源解決肩頸與運動痛症。</h1>
+        <p class="lead" data-i18n="lead">位於尖沙咀核心地段，絕不硬銷療程套票。每次 50 分鐘由註冊物理治療師全程親自評估及跟進，收費清晰透明。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#book" data-i18n="ctaBook">預約首次評估</a>
+          <a class="btn btn-outline" href="#services" data-i18n="ctaSvc">查看透明收費</a>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="eyebrow" data-i18n="cardLab">CLINIC STANDARDS</div>
+        <h3 style="margin:6px 0 0" data-i18n="cardTitle">為何選擇港灣物理治療</h3>
+        <div class="trust-stat" id="stats-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="svcLab">TREATMENTS &amp; FEES</div>
+      <h2 class="sec-h" data-i18n="svcTitle">治療項目及透明收費</h2>
+      <div class="grid-2" id="svc-grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="team">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="teamLab">OUR SPECIALISTS</div>
+      <h2 class="sec-h" data-i18n="teamTitle">香港註冊物理治療師團隊</h2>
+      <div class="grid-3" id="team-grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="book">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="bookLab">APPOINTMENT</div>
+      <h2 class="sec-h" data-i18n="bookTitle">預約諮詢及診所位置</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3 data-i18n="locTitle">尖沙咀診所</h3>
+          <p><strong data-i18n="lblAddr">地址：</strong><span data-i18n="valAddr">九龍尖沙咀彌敦道 132 號美麗華廣場 A 座 12 樓 1208 室（尖沙咀站 B1 出口）</span></p>
+          <p><strong data-i18n="lblHours">診症時間：</strong><span data-i18n="valHours">星期一至六 09:30 – 20:00（星期日及公眾假期休息）</span></p>
+          <p><strong data-i18n="lblIns">保險單據：</strong><span data-i18n="valIns">提供正式註冊物理治療師簽署收據，適用於大部分公司及個人醫療保險。</span></p>
+          <div class="cta-row"><a class="btn btn-wa" href="https://wa.me/85200000000" target="_blank" rel="noopener" data-i18n="ctaWa">即時 WhatsApp 查詢空檔</a></div>
+        </div>
+        <div class="card">
+          <h3 data-i18n="formTitle">網上預約表格</h3>
+          <form class="form" id="appt-form">
+            <input type="text" required placeholder="姓名 / Full Name">
+            <input type="tel" required placeholder="WhatsApp 電話 / Phone">
+            <select>
+              <option>首次痛症評估及治療 (HK$880)</option>
+              <option>運動創傷康復 (HK$950)</option>
+              <option>衝擊波治療 (HK$1,050)</option>
+            </select>
+            <textarea rows="2" placeholder="痛症部位或期望預約時間 / Symptoms & preferred time"></textarea>
+            <button type="submit" class="btn btn-primary" data-i18n="btnSubmit">提交預約申請</button>
+            <div class="form-msg" id="form-msg"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2027 Harbour Physio &amp; Wellness · Demo built with <a href="../../" style="text-decoration:underline">WNH Starter Websites</a></div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/85200000000" target="_blank" rel="noopener" data-i18n="waFloat">WhatsApp 預約</a>
+
+<script>
+(function(){
+  var DATA = {
+    zh:{
+      demoNotice:'WNH Starter Website 示範站（診所 / 美容康復方案 · HK$3,980）',
+      demoBack:'返回 WNH Starter 方案頁 →',
+      brand:'港灣物理治療', navSvc:'治療項目及收費', navTeam:'治療師團隊', navBook:'預約及地址', ctaNav:'WhatsApp 預約',
+      badge:'香港註冊物理治療師主理 · 接受醫療保險索償',
+      h1:'一對一針對性治療，從根源解決肩頸與運動痛症。',
+      lead:'位於尖沙咀核心地段，絕不硬銷療程套票。每次 50 分鐘由註冊物理治療師全程親自評估及跟進，收費清晰透明。',
+      ctaBook:'預約首次評估', ctaSvc:'查看透明收費',
+      cardLab:'CLINIC STANDARDS', cardTitle:'為何選擇港灣物理治療',
+      stats:[['50 分鐘','一對一全程治療'],['0 套票硬銷','逐次收費清晰透明'],['100% 註冊','香港物理治療師主理'],['支援索償','提供正式保險收據']],
+      svcLab:'TREATMENTS & FEES', svcTitle:'治療項目及透明收費',
+      svcs:[
+        ['首次痛症評估及手法治療','HK$880 / 50分鐘','全面姿勢及關節檢查，配搭手法放鬆、關節鬆動術及居家復康運動指導。'],
+        ['運動創傷及術後康復','HK$950 / 50分鐘','針對跑步膝、十字韌帶、網球肘及肩袖撕裂，制定階段性重返運動計劃。'],
+        ['聚焦式體外衝擊波治療','HK$1,050 / 50分鐘','有效針對足底筋膜炎、鈣化性肌腱炎及頑固深層筋膜痛點。'],
+        ['辦公室肩頸及腰背矯正','HK$880 / 50分鐘','改善長期低頭引致的圓肩、坐骨神經不適及肌肉緊繃。']
+      ],
+      teamLab:'OUR SPECIALISTS', teamTitle:'香港註冊物理治療師團隊',
+      team:[
+        ['CL','陳朗軒 治療師','香港理工大學物理治療理學士 · 10 年臨床經驗','專長：頸腰椎痛症、辦公室姿勢矯正及手法治療。'],
+        ['SW','黃思敏 治療師','悉尼大學運動物理治療碩士','專長：馬拉松及球類運動創傷康復、術後復健。'],
+        ['KL','林家俊 治療師','香港註冊物理治療師 · 認可針灸證書','專長：干針療法、衝擊波及慢性筋膜痛症管理。']
+      ],
+      bookLab:'APPOINTMENT', bookTitle:'預約諮詢及診所位置', locTitle:'尖沙咀診所',
+      lblAddr:'地址：', valAddr:'九龍尖沙咀彌敦道 132 號美麗華廣場 A 座 12 樓 1208 室（尖沙咀站 B1 出口）',
+      lblHours:'診症時間：', valHours:'星期一至六 09:30 – 20:00（星期日及公眾假期休息）',
+      lblIns:'保險單據：', valIns:'提供正式註冊物理治療師簽署收據，適用於大部分公司及個人醫療保險。',
+      ctaWa:'即時 WhatsApp 查詢空檔', formTitle:'網上預約表格', btnSubmit:'提交預約申請', waFloat:'WhatsApp 預約',
+      sent:'已收到示範預約！正式上線時會即時通知診所職員跟進。'
+    },
+    en:{
+      demoNotice:'WNH Starter Website Demo (Clinic / Wellness Blueprint · HK$3,980)',
+      demoBack:'Back to WNH Starter →',
+      brand:'Harbour Physio', navSvc:'Treatments & Fees', navTeam:'Our Team', navBook:'Book & Location', ctaNav:'WhatsApp Book',
+      badge:'HK Registered Physiotherapists · Insurance Claimable',
+      h1:'One-on-one physiotherapy designed for lasting recovery.',
+      lead:'Located in the heart of Tsim Sha Tsui with zero hard-sell packages. Every 50-minute session is led directly by a registered physiotherapist with transparent per-visit pricing.',
+      ctaBook:'Book Initial Assessment', ctaSvc:'View Transparent Fees',
+      cardLab:'CLINIC STANDARDS', cardTitle:'Why Harbour Physio',
+      stats:[['50 Mins','Dedicated 1-on-1 care'],['No Packages','Pay-per-visit pricing'],['100% Registered','HK Board Certified'],['Insurance Ready','Official receipts issued']],
+      svcLab:'TREATMENTS & FEES', svcTitle:'Treatments & Transparent Fees',
+      svcs:[
+        ['Initial Assessment & Manual Therapy','HK$880 / 50 min','Full musculoskeletal assessment, targeted manual release and personalised rehab plan.'],
+        ['Sports Injury & Post-Op Rehab','HK$950 / 50 min','Structured return-to-sport programmes for ACL, runner\'s knee and shoulder injuries.'],
+        ['Focused Shockwave Therapy','HK$1,050 / 50 min','Clinical shockwave for plantar fasciitis, tennis elbow and chronic tendonitis.'],
+        ['Posture & Spine Care','HK$880 / 50 min','Relief for desk-related neck stiffness, sciatica and lower back strain.']
+      ],
+      teamLab:'OUR SPECIALISTS', teamTitle:'Registered Physiotherapy Team',
+      team:[
+        ['CL','Chris Lam, PT','BSc Physiotherapy (PolyU) · 10+ yrs experience','Focus: Spine care, manual therapy & ergonomic rehabilitation.'],
+        ['SW','Samantha Wong, PT','MSc Sports Physiotherapy (USyd)','Focus: Running injuries, ACL & post-surgical sports rehab.'],
+        ['KL','Kevin Lin, PT','HK Registered PT · Certified Dry Needling','Focus: Dry needling, shockwave & myofascial pain relief.']
+      ],
+      bookLab:'APPOINTMENT', bookTitle:'Appointments & Clinic Location', locTitle:'Tsim Sha Tsui Clinic',
+      lblAddr:'Address: ', valAddr:'Unit 1208, 12/F, Mira Place Tower A, 132 Nathan Road, Tsim Sha Tsui (MTR Exit B1)',
+      lblHours:'Hours: ', valHours:'Mon–Sat 09:30 – 20:00 (Closed Sundays & Public Holidays)',
+      lblIns:'Insurance: ', valIns:'Official receipts signed by HK Registered Physiotherapists for corporate & personal claims.',
+      ctaWa:'Check Availability on WhatsApp', formTitle:'Request an Appointment', btnSubmit:'Submit Booking Request', waFloat:'WhatsApp Book',
+      sent:'Demo appointment received! On a live site this goes straight to your clinic inbox or WhatsApp.'
+    }
+  };
+  var lang = 'zh';
+  function render(){
+    var d = DATA[lang];
+    document.documentElement.lang = lang==='zh'?'zh-Hant-HK':'en';
+    document.getElementById('lang-switch').textContent = lang==='zh'?'EN':'繁中';
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.dataset.i18n; if(d[k]) el.textContent = d[k];
+    });
+    document.getElementById('stats-grid').innerHTML = d.stats.map(function(s){
+      return '<div class="stat-box"><strong>'+s[0]+'</strong><span>'+s[1]+'</span></div>';
+    }).join('');
+    document.getElementById('svc-grid').innerHTML = d.svcs.map(function(s){
+      return '<div class="card"><div class="svc-top"><h3>'+s[0]+'</h3><span class="svc-price">'+s[1]+'</span></div><p>'+s[2]+'</p></div>';
+    }).join('');
+    document.getElementById('team-grid').innerHTML = d.team.map(function(t){
+      return '<div class="card"><div class="avatar">'+t[0]+'</div><h3>'+t[1]+'</h3><div class="cred">'+t[2]+'</div><p>'+t[3]+'</p></div>';
+    }).join('');
+  }
+  document.getElementById('lang-switch').onclick = function(){ lang = lang==='zh'?'en':'zh'; render(); };
+  document.getElementById('appt-form').onsubmit = function(e){
+    e.preventDefault();
+    document.getElementById('form-msg').textContent = DATA[lang].sent;
+    this.reset();
+  };
+  render();
+})();
+</script>
+</body>
+</html>
