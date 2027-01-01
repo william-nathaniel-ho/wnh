@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>經緯室內設計工程 Meridian Build — 香港商業及住宅設計裝修</title>
+<meta name="description" content="香港商業辦公室、零售商舖及住宅室內設計與工程團隊，明碼實價固定報價、準時交付及 1 年工程保養，歡迎 WhatsApp 預約免費上門度尺。">
+<meta name="theme-color" content="#F4F3EF">
+<style>
+/* === CLIENT THEME TOKENS (Edit these to rebrand for a Service / Agency / Trades client) === */
+:root{
+  --bg:#F4F3EF;
+  --surface:#FFFFFF;
+  --ink:#12141A;
+  --muted:#646770;
+  --accent:#C84E28;
+  --line:rgba(18,20,26,.13);
+  --wa:#1F8F4E;
+  --font:'PingFang HK','PingFang TC','Noto Sans TC','Helvetica Neue',Arial,sans-serif;
+  --r:10px;
+  --maxw:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+
+.demo-bar{background:#0B0D14;color:#F1F0EC;font-size:.78rem;padding:8px 16px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.demo-bar a{color:#FF6A52;font-weight:600;text-decoration:underline}
+
+.nav{position:sticky;top:0;z-index:50;background:rgba(244,243,239,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{font-weight:700;letter-spacing:.06em;font-size:1rem}
+.nav-links{display:none;gap:24px;font-size:.9rem;color:var(--muted)}
+@media(min-width:820px){.nav-links{display:flex}}
+.nav-links a:hover{color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang-btn{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:.78rem;font-weight:600;background:var(--surface)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:999px;font-size:.875rem;font-weight:600;transition:opacity .2s}
+.btn:hover{opacity:.9}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-outline{border:1px solid var(--ink);color:var(--ink)}
+
+.hero{padding:clamp(48px,8vw,92px) 0 clamp(40px,6vw,68px)}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.1;margin:12px 0 0;letter-spacing:-.03em;max-width:18ch}
+.lead{color:var(--muted);font-size:1.05rem;margin:18px 0 0;max-width:54ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.metrics strong{display:block;font-size:clamp(1.4rem,3vw,2.1rem);letter-spacing:-.02em}
+.metrics span{font-size:.82rem;color:var(--muted)}
+
+.sec{padding:clamp(44px,6vw,74px) 0;border-top:1px solid var(--line)}
+.sec-h{font-size:clamp(1.6rem,3vw,2.3rem);margin:6px 0 0;line-height:1.2}
+
+.proj-grid{display:grid;gap:18px;margin-top:26px}
+@media(min-width:820px){.proj-grid{grid-template-columns:repeat(3,1fr)}}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.proj-vis{aspect-ratio:16/10;padding:18px;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.pv1{background:linear-gradient(135deg,#252830,#4a4f5c)}
+.pv2{background:linear-gradient(135deg,#332924,#6b5244)}
+.pv3{background:linear-gradient(135deg,#1d292d,#36525a)}
+.proj-tag{align-self:flex-start;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.16);font-size:.74rem}
+.proj-body{padding:18px}
+.proj-body h3{margin:0;font-size:1.08rem}
+.proj-body p{margin:6px 0 0;font-size:.88rem;color:var(--muted)}
+
+.steps{display:grid;gap:18px;margin-top:26px}
+@media(min-width:820px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{padding-top:16px;border-top:2px solid var(--ink)}
+.step span{font-size:.75rem;font-weight:700;color:var(--accent)}
+.step h3{margin:8px 0 6px;font-size:1.02rem}
+.step p{margin:0;font-size:.88rem;color:var(--muted)}
+
+.two-col{display:grid;gap:24px;margin-top:24px}
+@media(min-width:820px){.two-col{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.form{display:grid;gap:12px;margin-top:14px}
+.form input,.form select,.form textarea{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--bg)}
+.form-msg{font-size:.85rem;color:var(--wa);font-weight:600;min-height:20px}
+
+footer{border-top:1px solid var(--line);padding:28px 0 84px;font-size:.85rem;color:var(--muted);text-align:center}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--wa);color:#fff;padding:12px 18px;border-radius:999px;font-size:.875rem;font-weight:600;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  <span data-i18n="demoNotice">WNH Starter Website 示範站（專業服務 / 裝修工作室方案 · HK$3,980）</span>
+  <a href="../../" data-i18n="demoBack">返回 WNH Starter 方案頁 →</a>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#" class="logo">MERIDIAN BUILD</a>
+    <nav class="nav-links">
+      <a href="#projects" data-i18n="navProj">精選案例</a>
+      <a href="#process" data-i18n="navProc">工程流程</a>
+      <a href="#quote" data-i18n="navQuote">免費報價</a>
+    </nav>
+    <div class="nav-right">
+      <button class="lang-btn" id="lang-switch" type="button">EN</button>
+      <a class="btn btn-wa" href="#quote" data-i18n="ctaNav">預約度尺</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="eyebrow">HONG KONG COMMERCIAL &amp; RESIDENTIAL INTERIOR</div>
+      <h1 data-i18n="h1">明碼實價的空間設計與裝修工程。</h1>
+      <p class="lead" data-i18n="lead">專注香港商業辦公室、零售店舖及現代住宅翻新。開工前簽訂固定總價合約，絕無中途海鮮價，並提供 1 年結構及水電保養。</p>
+      <div class="cta-row">
+        <a class="btn btn-dark" href="#quote" data-i18n="ctaQuote">預約免費上門度尺</a>
+        <a class="btn btn-outline" href="#projects" data-i18n="ctaProj">瀏覽完成案例</a>
+      </div>
+      <div class="metrics" id="metrics-grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="projects">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="projLab">SELECTED PROJECTS</div>
+      <h2 class="sec-h" data-i18n="projTitle">近期完成工程案例</h2>
+      <div class="proj-grid" id="proj-grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="process">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="procLab">HOW WE WORK</div>
+      <h2 class="sec-h" data-i18n="procTitle">清晰四步，準時交樓</h2>
+      <div class="steps" id="steps-grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="quote">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="quoteLab">FREE CONSULTATION</div>
+      <h2 class="sec-h" data-i18n="quoteTitle">預約免費度尺及初步報價</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3 style="margin:0" data-i18n="offTitle">觀塘設計工作室</h3>
+          <p style="color:var(--muted)" data-i18n="offAddr">九龍觀塘駿業街 56 號中海日升中心 18 樓（需預約參觀物料庫）</p>
+          <p><strong data-i18n="lblScope">承接範圍：</strong><span data-i18n="valScope">寫字樓裝修、零售店舖還原/新裝、私人住宅全屋翻新及訂造傢俬。</span></p>
+          <div class="cta-row"><a class="btn btn-wa" href="https://wa.me/85200000000" target="_blank" rel="noopener" data-i18n="ctaWa">WhatsApp 發送平面圖估價</a></div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0" data-i18n="formTitle">填寫單位資料</h3>
+          <form class="form" id="quote-form">
+            <input type="text" required placeholder="聯絡人姓名 / Name">
+            <input type="tel" required placeholder="WhatsApp 電話 / Phone">
+            <select>
+              <option>商業辦公室 / Office</option>
+              <option>零售商舖 / Retail Shop</option>
+              <option>住宅全屋裝修 / Residential</option>
+            </select>
+            <textarea rows="2" placeholder="地區、實用面積 (呎) 及預算 / District, sq.ft. & target move-in"></textarea>
+            <button type="submit" class="btn btn-dark" data-i18n="btnSubmit">索取免費估價</button>
+            <div class="form-msg" id="form-msg"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2027 Meridian Build &amp; Design · Demo built with <a href="../../" style="text-decoration:underline">WNH Starter Websites</a></div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/85200000000" target="_blank" rel="noopener" data-i18n="waFloat">WhatsApp 估價</a>
+
+<script>
+(function(){
+  var DATA = {
+    zh:{
+      demoNotice:'WNH Starter Website 示範站（專業服務 / 裝修工作室方案 · HK$3,980）',
+      demoBack:'返回 WNH Starter 方案頁 →',
+      navProj:'精選案例', navProc:'工程流程', navQuote:'免費報價', ctaNav:'預約度尺',
+      eyebrow:'HONG KONG COMMERCIAL & RESIDENTIAL INTERIOR',
+      h1:'明碼實價的空間設計與裝修工程。',
+      lead:'專注香港商業辦公室、零售店舖及現代住宅翻新。開工前簽訂固定總價合約，絕無中途海鮮價，並提供 1 年結構及水電保養。',
+      ctaQuote:'預約免費上門度尺', ctaProj:'瀏覽完成案例',
+      metrics:[['120+','香港完成工程案例'],['100% 固定價','合約列明細項無隱藏收費'],['1 年保養','水電及木工售後保障']],
+      projLab:'SELECTED PROJECTS', projTitle:'近期完成工程案例',
+      projs:[
+        ['商業辦公室','中環金融科技辦公室 · 2,400 呎','開放式協作區、隔音會議室及智能燈光系統，6 星期準時交付。'],
+        ['住宅翻新','啟德兩房現代簡約宅 · 540 呎','原木與微水泥配搭，隱藏式儲物設計提升 35% 收納空間。'],
+        ['零售商舖','銅鑼灣精品護膚概念店 · 680 呎','訂造水磨石展示台及暖色重點照明，3 星期完成商業交場。']
+      ],
+      procLab:'HOW WE WORK', procTitle:'清晰四步，準時交樓',
+      steps:[
+        ['01','免費上門度尺','了解用途、預算及時間表，3 個工作天內提供分項報價。'],
+        ['02','平面圖與 3D 確認','鎖定動線、物料樣板及燈光配置，簽訂固定價合約。'],
+        ['03','專人監工施工','每週 WhatsApp 發送工地進度相片及重要節點驗收。'],
+        ['04','驗樓交匙及保養','連同清單逐項驗收，交付後享 1 年工程保養支援。']
+      ],
+      quoteLab:'FREE CONSULTATION', quoteTitle:'預約免費度尺及初步報價',
+      offTitle:'觀塘設計工作室', offAddr:'九龍觀塘駿業街 56 號中海日升中心 18 樓（需預約參觀物料庫）',
+      lblScope:'承接範圍：', valScope:'寫字樓裝修、零售店舖還原/新裝、私人住宅全屋翻新及訂造傢俬。',
+      ctaWa:'WhatsApp 發送平面圖估價', formTitle:'填寫單位資料', btnSubmit:'索取免費估價', waFloat:'WhatsApp 估價',
+      sent:'已收到示範查詢！實際上線時會即時傳送到你的電郵或 WhatsApp。'
+    },
+    en:{
+      demoNotice:'WNH Starter Website Demo (Service / Studio Blueprint · HK$3,980)',
+      demoBack:'Back to WNH Starter →',
+      navProj:'Projects', navProc:'Process', navQuote:'Free Quote', ctaNav:'Book Site Visit',
+      eyebrow:'HONG KONG COMMERCIAL & RESIDENTIAL INTERIOR',
+      h1:'Fixed-price interior design & build, delivered on time.',
+      lead:'Commercial offices, retail fit-outs and modern apartments across Hong Kong. Itemised fixed-price contracts before we start, weekly site updates and a 1-year workmanship warranty.',
+      ctaQuote:'Book Free Site Measurement', ctaProj:'View Completed Work',
+      metrics:[['120+','Completed HK projects'],['100% Fixed','Itemised contract, no surprises'],['1-Year Warranty','MEP & joinery coverage']],
+      projLab:'SELECTED PROJECTS', projTitle:'Recent Completed Projects',
+      projs:[
+        ['Office Fit-Out','Central FinTech HQ · 2,400 sq.ft.','Acoustic boardrooms, open workstations and smart lighting delivered in 6 weeks.'],
+        ['Residential','Kai Tak Modern 2-Bed · 540 sq.ft.','Warm oak and micro-cement palette with concealed joinery adding 35% more storage.'],
+        ['Retail Store','Causeway Bay Skincare Flagship · 680 sq.ft.','Bespoke terrazzo display counters and architectural lighting completed in 3 weeks.']
+      ],
+      procLab:'HOW WE WORK', procTitle:'Four clear steps to handover',
+      steps:[
+        ['01','Free Site Visit','We measure your space and deliver an itemised quote within 3 working days.'],
+        ['02','Layout & Materials','Approve 3D visuals, material samples and lock in a fixed-price contract.'],
+        ['03','Managed Build','Dedicated site supervisor with weekly WhatsApp photo progress reports.'],
+        ['04','Handover & Warranty','Checklist inspection on completion plus 1-year workmanship warranty.']
+      ],
+      quoteLab:'FREE CONSULTATION', quoteTitle:'Request a Free Quote & Site Visit',
+      offTitle:'Kwun Tong Studio', offAddr:'18/F, COS Centre, 56 Tsun Yip Street, Kwun Tong (Material library by appointment)',
+      lblScope:'Scope: ', valScope:'Office fit-outs, retail shops, full apartment renovations & bespoke joinery.',
+      ctaWa:'Send Floorplan on WhatsApp', formTitle:'Project Details', btnSubmit:'Request Free Estimate', waFloat:'WhatsApp Quote',
+      sent:'Demo inquiry received! On a live client site this sends straight to your email or WhatsApp.'
+    }
+  };
+  var lang = 'zh';
+  function render(){
+    var d = DATA[lang];
+    document.documentElement.lang = lang==='zh'?'zh-Hant-HK':'en';
+    document.getElementById('lang-switch').textContent = lang==='zh'?'EN':'繁中';
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.dataset.i18n; if(d[k]) el.textContent = d[k];
+    });
+    document.getElementById('metrics-grid').innerHTML = d.metrics.map(function(m){
+      return '<div><strong>'+m[0]+'</strong><span>'+m[1]+'</span></div>';
+    }).join('');
+    document.getElementById('proj-grid').innerHTML = d.projs.map(function(p,i){
+      return '<article class="proj"><div class="proj-vis pv'+(i+1)+'"><span class="proj-tag">'+p[0]+'</span><strong>'+p[1]+'</strong></div><div class="proj-body"><h3>'+p[1]+'</h3><p>'+p[2]+'</p></div></article>';
+    }).join('');
+    document.getElementById('steps-grid').innerHTML = d.steps.map(function(s){
+      return '<div class="step"><span>'+s[0]+'</span><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div>';
+    }).join('');
+  }
+  document.getElementById('lang-switch').onclick = function(){ lang = lang==='zh'?'en':'zh'; render(); };
+  document.getElementById('quote-form').onsubmit = function(e){
+    e.preventDefault();
+    document.getElementById('form-msg').textContent = DATA[lang].sent;
+    this.reset();
+  };
+  render();
+})();
+</script>
+</body>
+</html>
