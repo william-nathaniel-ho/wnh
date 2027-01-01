@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KŌHĪ &amp; CO. 珈琲屋 — 上環精品咖啡及全日早午餐</title>
+<meta name="description" content="位於上環歌賦街的精品咖啡店及全日早午餐小館，自家烘焙單品咖啡、酸種吐司及手工甜點，支援 WhatsApp 訂座。">
+<meta name="theme-color" content="#FAF7F2">
+<style>
+/* === CLIENT THEME TOKENS (Edit these 6 lines to rebrand for a new F&B client) === */
+:root{
+  --bg:#FAF7F2;
+  --surface:#FFFFFF;
+  --ink:#211915;
+  --muted:#6E625B;
+  --accent:#B65836;
+  --line:rgba(33,25,21,.12);
+  --wa:#1F8F4E;
+  --font:'PingFang HK','PingFang TC','Noto Sans TC','Helvetica Neue',Arial,sans-serif;
+  --serif:Georgia,'Songti TC','Noto Serif TC',serif;
+  --r:12px;
+  --maxw:1160px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+
+/* Demo bar */
+.demo-bar{background:#0B0D14;color:#F1F0EC;font-size:.78rem;padding:8px 16px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.demo-bar a{color:#FF6A52;font-weight:600;text-decoration:underline}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{font-family:var(--serif);font-size:1.25rem;font-weight:700;letter-spacing:.04em}
+.nav-links{display:none;gap:24px;font-size:.9rem;color:var(--muted)}
+@media(min-width:820px){.nav-links{display:flex}}
+.nav-links a:hover{color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang-btn{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:.78rem;font-weight:600;background:var(--surface)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:999px;font-size:.875rem;font-weight:600;transition:opacity .2s,transform .2s}
+.btn:hover{opacity:.9;transform:translateY(-1px)}
+.btn-dark{background:var(--ink);color:#FAF7F2}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-outline{border:1px solid var(--ink);color:var(--ink)}
+
+/* Hero */
+.hero{padding:clamp(44px,7vw,84px) 0}
+.hero-grid{display:grid;gap:36px;align-items:center}
+@media(min-width:860px){.hero-grid{grid-template-columns:1.1fr .9fr}}
+.tag{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(182,88,54,.12);color:var(--accent);font-size:.78rem;font-weight:600;letter-spacing:.05em;margin-bottom:14px}
+h1{font-family:var(--serif);font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.15;margin:0;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:1.05rem;margin:16px 0 0;max-width:48ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-art{
+  aspect-ratio:4/3;border-radius:18px;padding:28px;color:#FAF7F2;
+  background:radial-gradient(circle at 75% 25%,rgba(224,146,98,.42),transparent 52%),linear-gradient(145deg,#2B1E17 0%,#4E3325 100%);
+  display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 50px rgba(33,25,21,.15);
+}
+.hero-art-top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;opacity:.85;letter-spacing:.08em}
+.hero-art-card{background:rgba(250,247,242,.95);color:var(--ink);border-radius:12px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hero-art-card strong{display:block;font-size:.95rem}
+.hero-art-card span{font-size:.8rem;color:var(--muted)}
+
+/* Sections */
+.sec{padding:clamp(44px,6vw,76px) 0;border-top:1px solid var(--line)}
+.sec-h{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.3rem);margin:6px 0 0;line-height:1.2}
+.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+
+/* Menu */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}
+.tab{padding:8px 16px;border-radius:999px;border:1px solid var(--line);font-size:.875rem;font-weight:600;background:var(--surface);color:var(--muted)}
+.tab.active{background:var(--ink);color:#FAF7F2;border-color:var(--ink)}
+.menu-grid{display:grid;gap:14px}
+@media(min-width:720px){.menu-grid{grid-template-columns:repeat(2,1fr)}}
+.menu-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;justify-content:space-between;gap:16px}
+.menu-item h3{margin:0;font-size:1.02rem}
+.menu-item p{margin:4px 0 0;font-size:.86rem;color:var(--muted)}
+.price{font-weight:700;color:var(--accent);white-space:nowrap}
+
+/* Info + Form */
+.two-col{display:grid;gap:28px;margin-top:24px}
+@media(min-width:820px){.two-col{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.info-list{display:grid;gap:14px;margin-top:14px}
+.info-row strong{display:block;font-size:.85rem;color:var(--accent)}
+.form{display:grid;gap:12px;margin-top:14px}
+.form input,.form select,.form textarea{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--bg)}
+.form-msg{font-size:.85rem;color:var(--wa);font-weight:600;min-height:20px}
+
+footer{border-top:1px solid var(--line);padding:28px 0 84px;font-size:.85rem;color:var(--muted);text-align:center}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;background:var(--wa);color:#fff;padding:12px 18px;border-radius:999px;font-size:.875rem;font-weight:600;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  <span data-i18n="demoNotice">WNH Starter Website 示範站（餐飲 / 咖啡店方案 · HK$3,980）</span>
+  <a href="../../" data-i18n="demoBack">返回 WNH Starter 方案頁 →</a>
+</div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#" class="logo">KŌHĪ &amp; CO.</a>
+    <nav class="nav-links">
+      <a href="#menu" data-i18n="navMenu">精選餐牌</a>
+      <a href="#story" data-i18n="navStory">品牌理念</a>
+      <a href="#visit" data-i18n="navVisit">分店及訂座</a>
+    </nav>
+    <div class="nav-right">
+      <button class="lang-btn" id="lang-switch" type="button">EN</button>
+      <a class="btn btn-wa" href="#visit" data-i18n="navBook">WhatsApp 訂座</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag" data-i18n="tag">上環歌賦街 · 每日 08:00 – 19:00</span>
+        <h1 data-i18n="h1">慢焙精品咖啡，<br>配每日新鮮酸種早午餐。</h1>
+        <p class="lead" data-i18n="lead">嚴選埃塞俄比亞及哥倫比亞單品豆，自家小批量烘焙。無論是晨早一杯手沖，還是週末與朋友慢享早午餐，這裡都是你的上環小角落。</p>
+        <div class="cta-row">
+          <a class="btn btn-dark" href="#menu" data-i18n="ctaMenu">瀏覽餐牌</a>
+          <a class="btn btn-outline" href="#visit" data-i18n="ctaBook">預約座位 / 地圖</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-art-top"><span>EST. 2023 · SHEUNG WAN</span><span>★ 4.8 GOOGLE (320+)</span></div>
+        <div style="text-align:center;padding:24px 0">
+          <div style="font-family:var(--serif);font-size:2rem;letter-spacing:.08em">KŌHĪ &amp; CO.</div>
+          <div style="font-size:.85rem;opacity:.8;margin-top:6px">SPECIALTY COFFEE · ALL-DAY BISTRO</div>
+        </div>
+        <div class="hero-art-card">
+          <div><strong data-i18n="artTitle">招牌季節手沖 + 牛油果酸種吐司</strong><span data-i18n="artSub">每日限量供應 · 接受堂食及外賣自取</span></div>
+          <span class="price">HK$118</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="menu">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="menuLab">MENU</div>
+      <h2 class="sec-h" data-i18n="menuTitle">精選餐牌</h2>
+      <div class="tabs" id="menu-tabs"></div>
+      <div class="menu-grid" id="menu-grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="story">
+    <div class="wrap two-col">
+      <div class="card">
+        <div class="eyebrow" data-i18n="storyLab">OUR CRAFT</div>
+        <h2 class="sec-h" data-i18n="storyTitle">由一粒咖啡豆開始的日常儀式</h2>
+        <p style="color:var(--muted);margin-top:14px" data-i18n="storyP1">我們深信好咖啡不需要距離感。每週三次於本地烘焙工場新鮮炒豆，配搭自家發酵 24 小時酸種麵包與本地農場雞蛋，把最純粹的味道帶到上環街角。</p>
+      </div>
+      <div class="card" style="background:var(--ink);color:#FAF7F2">
+        <div class="eyebrow" style="color:#E89572" data-i18n="perkLab">PRIVATE EVENTS</div>
+        <h2 class="sec-h" data-i18n="perkTitle">咖啡外燴及包場活動</h2>
+        <p style="color:rgba(250,247,242,.78);margin-top:14px" data-i18n="perkP">提供企業會議咖啡吧、品牌發佈會外燴及週末包場服務，可容納最多 32 位賓客。歡迎透過 WhatsApp 索取活動報價。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="visit">
+    <div class="wrap">
+      <div class="eyebrow" data-i18n="visitLab">VISIT &amp; BOOKING</div>
+      <h2 class="sec-h" data-i18n="visitTitle">分店地址及訂座查詢</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3 style="margin:0" data-i18n="locTitle">上環總店</h3>
+          <div class="info-list">
+            <div class="info-row"><strong data-i18n="lblAddr">地址</strong><span data-i18n="valAddr">香港上環歌賦街 48 號地下（上環站 E2 出口步行 5 分鐘）</span></div>
+            <div class="info-row"><strong data-i18n="lblHours">營業時間</strong><span data-i18n="valHours">星期一至五 08:00 – 18:30 · 星期六、日及公眾假期 09:00 – 19:00</span></div>
+            <div class="info-row"><strong data-i18n="lblPhone">電話 / WhatsApp</strong><span>+852 2888 1234</span></div>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-outline" href="https://maps.google.com/?q=Gough+Street+Hong+Kong" target="_blank" rel="noopener" data-i18n="btnMap">開啟 Google 地圖</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0" data-i18n="formTitle">即時預約訂座</h3>
+          <form class="form" id="book-form">
+            <input type="text" required placeholder="姓名 / Name" id="f-name">
+            <input type="tel" required placeholder="電話 / WhatsApp" id="f-phone">
+            <select id="f-guests">
+              <option value="2">2 位 / 2 Guests</option>
+              <option value="4">4 位 / 4 Guests</option>
+              <option value="6+">6 位或以上 / 6+ Guests</option>
+            </select>
+            <textarea rows="2" placeholder="日期、時間或特別要求 / Date, time or notes" id="f-note"></textarea>
+            <button type="submit" class="btn btn-dark" data-i18n="btnSubmit">發送訂座查詢</button>
+            <div class="form-msg" id="form-msg"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2027 KŌHĪ &amp; CO. · Demo built with <a href="../../" style="text-decoration:underline">WNH Starter Websites</a></div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/85200000000" target="_blank" rel="noopener" data-i18n="waFloat">WhatsApp 訂座</a>
+
+<script>
+(function(){
+  var DATA = {
+    zh: {
+      demoNotice:'WNH Starter Website 示範站（餐飲 / 咖啡店方案 · HK$3,980）',
+      demoBack:'返回 WNH Starter 方案頁 →',
+      navMenu:'精選餐牌', navStory:'品牌理念', navVisit:'分店及訂座', navBook:'WhatsApp 訂座',
+      tag:'上環歌賦街 · 每日 08:00 – 19:00',
+      h1:'慢焙精品咖啡，配每日新鮮酸種早午餐。',
+      lead:'嚴選埃塞俄比亞及哥倫比亞單品豆，自家小批量烘焙。無論是晨早一杯手沖，還是週末與朋友慢享早午餐，這裡都是你的上環小角落。',
+      ctaMenu:'瀏覽餐牌', ctaBook:'預約座位 / 地圖',
+      artTitle:'招牌季節手沖 + 牛油果酸種吐司', artSub:'每日限量供應 · 接受堂食及外賣自取',
+      menuLab:'MENU', menuTitle:'精選餐牌',
+      storyLab:'OUR CRAFT', storyTitle:'由一粒咖啡豆開始的日常儀式',
+      storyP1:'我們深信好咖啡不需要距離感。每週三次於本地烘焙工場新鮮炒豆，配搭自家發酵 24 小時酸種麵包與本地農場雞蛋，把最純粹的味道帶到上環街角。',
+      perkLab:'PRIVATE EVENTS', perkTitle:'咖啡外燴及包場活動',
+      perkP:'提供企業會議咖啡吧、品牌發佈會外燴及週末包場服務，可容納最多 32 位賓客。歡迎透過 WhatsApp 索取活動報價。',
+      visitLab:'VISIT & BOOKING', visitTitle:'分店地址及訂座查詢',
+      locTitle:'上環總店', lblAddr:'地址', valAddr:'香港上環歌賦街 48 號地下（上環站 E2 出口步行 5 分鐘）',
+      lblHours:'營業時間', valHours:'星期一至五 08:00 – 18:30 · 星期六、日及公眾假期 09:00 – 19:00',
+      lblPhone:'電話 / WhatsApp', btnMap:'開啟 Google 地圖',
+      formTitle:'即時預約訂座', btnSubmit:'發送訂座查詢', waFloat:'WhatsApp 訂座',
+      sent:'已收到示範查詢！實際上線時會即時發送到你的電郵或 WhatsApp。',
+      cats:[
+        {id:'coffee', name:'精品咖啡', items:[
+          ['季節單品手沖','埃塞俄比亞水洗 · 白桃、茉莉花香','HK$58'],
+          ['自家拼配鮮奶咖啡 (Flat White)','堅果朱古力尾韻，可轉燕麥奶','HK$46'],
+          ['Dirty Espresso','冰鮮明治牛奶配雙份濃縮','HK$48'],
+          ['宇治焙茶鮮奶','京都小山園焙茶低糖沖調','HK$52']
+        ]},
+        {id:'brunch', name:'全日早午餐', items:[
+          ['牛油果水波蛋酸種吐司','自家酸種麵包、澳洲牛油果、本地走地蛋','HK$98'],
+          ['慢煮三文魚班尼迪克蛋','柚子荷蘭醬、酸種英式鬆餅','HK$128'],
+          ['黑松露炒蛋牛角包','法國牛油牛角包、帕瑪森芝士','HK$88'],
+          ['全日大滿足早餐','香草豬肉腸、煙肉、蘑菇、烤番茄、酸種吐司','HK$138']
+        ]},
+        {id:'pastry', name:'手工甜點', items:[
+          ['巴斯克焦香芝士蛋糕','半熟流心口感，每日新鮮出爐','HK$56'],
+          ['開心果牛角包','西西里開心果忌廉餡','HK$48'],
+          ['招牌肉桂卷','配雲呢拿忌廉芝士糖霜','HK$42']
+        ]}
+      ]
+    },
+    en: {
+      demoNotice:'WNH Starter Website Demo (F&B / Café Blueprint · HK$3,980)',
+      demoBack:'Back to WNH Starter →',
+      navMenu:'Menu', navStory:'Our Craft', navVisit:'Visit & Book', navBook:'WhatsApp Booking',
+      tag:'Gough Street, Sheung Wan · Open Daily 08:00 – 19:00',
+      h1:'Small-batch specialty coffee & all-day sourdough brunch.',
+      lead:'Single-origin beans roasted weekly in Hong Kong, paired with 24-hour fermented sourdough and warm neighbourhood hospitality in Sheung Wan.',
+      ctaMenu:'Explore Menu', ctaBook:'Book a Table / Map',
+      artTitle:'Seasonal Pour-Over + Avocado Sourdough', artSub:'Freshly prepared daily · Dine-in & takeaway',
+      menuLab:'MENU', menuTitle:'Signature Menu',
+      storyLab:'OUR CRAFT', storyTitle:'A daily ritual, roasted locally',
+      storyP1:'We roast three times a week in small batches and pair every cup with house-fermented sourdough and local farm eggs—bringing unhurried café craft to Gough Street.',
+      perkLab:'PRIVATE EVENTS', perkTitle:'Coffee Catering & Private Hire',
+      perkP:'Available for corporate mornings, brand pop-ups and weekend private buyouts up to 32 guests. Message us on WhatsApp for tailored packages.',
+      visitLab:'VISIT & BOOKING', visitTitle:'Location & Table Enquiries',
+      locTitle:'Sheung Wan Flagship', lblAddr:'Address', valAddr:'G/F, 48 Gough Street, Sheung Wan, Hong Kong (5 min from MTR Exit E2)',
+      lblHours:'Opening Hours', valHours:'Mon–Fri 08:00 – 18:30 · Sat, Sun & Public Holidays 09:00 – 19:00',
+      lblPhone:'Phone / WhatsApp', btnMap:'Open in Google Maps',
+      formTitle:'Request a Table', btnSubmit:'Send Booking Request', waFloat:'WhatsApp Book',
+      sent:'Demo inquiry received! On a live client site this sends straight to your email or WhatsApp.',
+      cats:[
+        {id:'coffee', name:'Coffee', items:[
+          ['Seasonal Pour-Over','Washed Ethiopia · White peach & jasmine','HK$58'],
+          ['House Blend Flat White','Roasted hazelnut & dark cocoa (oat milk +$6)','HK$46'],
+          ['Dirty Espresso','Double ristretto over chilled Meiji milk','HK$48'],
+          ['Uji Hojicha Latte','Stone-ground Kyoto roasted green tea','HK$52']
+        ]},
+        {id:'brunch', name:'All-Day Brunch', items:[
+          ['Avocado & Poached Egg Sourdough','House sourdough, smashed avo, free-range eggs','HK$98'],
+          ['Smoked Salmon Eggs Benedict','Yuzu hollandaise on toasted English muffin','HK$128'],
+          ['Black Truffle Scrambled Egg Croissant','French butter croissant & aged parmesan','HK$88'],
+          ['Big Breakfast Plate','Herb sausage, streaky bacon, mushrooms & sourdough','HK$138']
+        ]},
+        {id:'pastry', name:'Pastries', items:[
+          ['Burnt Basque Cheesecake','Creamy molten centre, baked daily','HK$56'],
+          ['Pistachio Croissant','Filled with Sicilian pistachio cream','HK$48'],
+          ['House Cinnamon Roll','Topped with vanilla bean cream cheese glaze','HK$42']
+        ]}
+      ]
+    }
+  };
+  var lang = 'zh', activeCat = 'coffee';
+  function render(){
+    var d = DATA[lang];
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hant-HK' : 'en';
+    document.getElementById('lang-switch').textContent = lang === 'zh' ? 'EN' : '繁中';
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.dataset.i18n; if(d[k]) el.textContent = d[k];
+    });
+    document.getElementById('menu-tabs').innerHTML = d.cats.map(function(c){
+      return '<button type="button" class="tab'+(c.id===activeCat?' active':'')+'" data-cat="'+c.id+'">'+c.name+'</button>';
+    }).join('');
+    document.querySelectorAll('#menu-tabs .tab').forEach(function(b){
+      b.onclick = function(){ activeCat = b.dataset.cat; render(); };
+    });
+    var cat = d.cats.filter(function(c){ return c.id===activeCat; })[0] || d.cats[0];
+    document.getElementById('menu-grid').innerHTML = cat.items.map(function(i){
+      return '<div class="menu-item"><div><h3>'+i[0]+'</h3><p>'+i[1]+'</p></div><span class="price">'+i[2]+'</span></div>';
+    }).join('');
+  }
+  document.getElementById('lang-switch').onclick = function(){ lang = lang==='zh'?'en':'zh'; render(); };
+  document.getElementById('book-form').onsubmit = function(e){
+    e.preventDefault();
+    document.getElementById('form-msg').textContent = DATA[lang].sent;
+    this.reset();
+  };
+  render();
+})();
+</script>
+</body>
+</html>
